@@ -1,0 +1,75 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><title>Pusula Arkadaş</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#173c38;font:16px/1.5 system-ui}main{margin:auto;max-width:1120px;padding:3vw}header,form,.bar,li{display:flex;align-items:center;gap:10px}header,.bar{justify-content:space-between;flex-wrap:wrap}header{padding-bottom:20px;border-bottom:1px solid #cccfc4}strong{font-size:25px;letter-spacing:-1px}i{display:inline-block;background:#413782;color:white;padding:0 9px;border-radius:12px}small,footer{font-size:14px;color:#536b64}h1{font:normal clamp(32px,5vw,52px) Georgia;margin:30px 0 6px}h2{font-size:19px;margin:0}section{display:grid;grid-template-columns:1.65fr 1fr;gap:20px;margin:26px 0}article{background:white;border:1px solid #dedfd6;border-radius:22px;padding:22px;min-width:0}button,input,textarea{font:inherit;border:1px solid #d6ded9;background:white;color:inherit;border-radius:12px;padding:10px 13px;min-width:0}button{cursor:pointer;font-size:14px;font-weight:600}button:hover{background:#edf4ee}button:disabled{opacity:.55}.go{background:#413782;color:white}.go:hover{background:#216e5f}textarea{width:100%;resize:vertical;margin:15px 0 6px}#log{height:300px;overflow:auto;padding:10px 0}p{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef4ee;padding:14px;border-radius:14px;margin:10px 0;max-width:94%}p.me{background:#ffedcc;margin-left:auto;width:fit-content}form{margin:20px 0}input{flex:1;width:100%}ul{padding:0}li{padding:9px 0;border-bottom:1px solid #eee}li span{flex:1;overflow-wrap:anywhere}li button{padding:5px 10px}#state{display:block;margin:12px 0}footer{padding-bottom:30px}#extra{margin-top:16px} @media(max-width:760px){section{grid-template-columns:1fr}article{padding:16px}#log{height:230px}}
+
+body{background:#f4f5ef}main{max-width:660px;padding:20px 16px calc(110px + env(safe-area-inset-bottom))}section{display:block;margin:18px 0}header{padding-bottom:14px}h1{font-size:34px;margin:22px 0 2px}article{padding:16px}button,input,summary{min-height:46px}button{padding:9px 11px}nav{display:flex;position:fixed;bottom:0;left:0;right:0;margin:auto;background:white;max-width:660px;border-top:1px solid #dedfd6;padding:7px 8px calc(8px + env(safe-area-inset-bottom));z-index:3}nav button{flex:1;border:none;display:grid;place-items:center;font-size:13px;gap:3px}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}nav button[aria-current=true]{background:#eae6ff;color:#11483c}#summary{background:#413782;color:white;border-radius:20px;padding:20px;margin-bottom:16px}#summary small{color:#d5eadf}#progress{font-size:26px;margin:6px 0}progress{width:100%;accent-color:#f5c878;height:10px}#next{overflow-wrap:anywhere;margin:10px 0}#summary button{background:#ffe2a6;color:#183a31;border:0}#log{height:33dvh}#start{margin-top:8px}#name{width:0}#notes{height:38dvh}li button{min-width:44px}summary{cursor:pointer;padding:10px 0}footer{font-size:13px}#task{gap:6px}#plan{width:100%;margin-top:14px}textarea,input{font-size:16px}#flash{color:#94421a}
+</style><meta name="theme-color" content="#413782">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./192.png"><main><header><strong><i>✦</i> Pusula</strong><small>Arkadaş sürümü</small></header><details id="installBox"><summary style="font-weight:600">Telefona kur</summary><button id="install" class="go" hidden>Uygulamayı yükle</button><small>Chrome menüsünden Ana ekrana ekle seçeneğine dokun ve yüklemeyi onayla.</small></details><small id="offline" role="status"></small>
+<h1>Merhaba!</h1><small id="day"></small>
+<div id="flash" role="alert"></div><section>
+<div id="home"><div id="summary"><small>GÖREV ÖZETİ</small><div id="progress"></div><progress id="meter" aria-label="Tamamlanan görevler"></progress><div id="next"></div><button id="quick">Görev ekle</button></div><article><h2>Sıradaki işler</h2><ul id="pending"></ul><button id="plan">Odak planımı göster</button></article></div>
+<article id="chat" hidden><div class="bar"><h2>Asistan</h2><button id="clear">Sohbeti temizle</button></div>
+<div id="log" role="log"></div>
+<button id="brief">Günümü planla</button> <button id="start">Cihazda yapay zekâyı aç</button>
+<small id="state">İlk açılışta birkaç yüz MB indirilir. Wi-Fi önerilir.</small>
+<textarea id="q" rows="3" maxlength="1200" aria-label="Mesaj" placeholder="Bir soru sor veya “Görev ekle: Kitap oku” yaz…"></textarea>
+<div class="bar"><small>Enter ile gönder</small><button id="send" class="go">Gönder</button></div>
+
+</article><article id="tasks" hidden><div class="bar"><h2>Görevlerim</h2><small id="count"></small></div>
+<form id="task"><input id="name" required maxlength="180" placeholder="Yeni görev" aria-label="Yeni görev"><button class="go">Ekle</button></form>
+<ul id="items"></ul><small id="empty">İlk görevini ekleyerek başla.</small>
+</article><article id="memo" hidden><h2>Not defteri</h2><textarea id="notes" rows="6" placeholder="Aklında kalsın…" aria-label="Notlar"></textarea><small id="saved">Notlar modele gönderilmez.</small></article></section>
+<footer>Görev ve notlar bu tarayıcıda şifresiz saklanır. Ortak cihazda hassas bilgi yazma. Sohbet sayfa kapanınca silinir. Yapay zekâ yanılabilir. Model ve yazılım Hugging Face ile jsDelivr üzerinden indirilir.</footer></main>
+<nav aria-label="Ana menü"></nav><script>
+const $=id=>document.getElementById(id), key='pusula.shared.v1';
+let data={tasks:[],notes:''},model,loading,dialogHistory=[],locked=false;
+try{data=JSON.parse(localStorage.getItem(key))||data}catch{locked=true;$('flash').textContent='Depolama açılamadı. Değişiklikler geçici.'}
+function save(){try{if(locked)throw Error();localStorage.setItem(key,JSON.stringify(data));$('saved').textContent='Bu tarayıcıya kaydedildi.'}catch{$('flash').textContent=$('saved').textContent='Kaydedilemedi. Tarayıcı depolamasını kontrol et.'}}
+$('day').textContent=new Date().toLocaleDateString('tr-TR',{dateStyle:'full'});$('notes').value=data.notes;$('notes').oninput=()=>{data.notes=$('notes').value;save()};
+function draw(){overview();let a=data.tasks;$('items').replaceChildren();$('empty').hidden=!!a.length;$('count').textContent=a.filter(t=>t.done).length+' / '+a.length+' tamamlandı';
+a.forEach((t,i)=>{let li=document.createElement('li');li.innerHTML='<button></button><span></span><button aria-label="Görevi sil">×</button>';let [b,s,d]=li.children;s.textContent=t.name;b.textContent=t.done?'✓':'○';b.setAttribute('aria-label',t.done?'Yeniden aç':'Tamamla');if(t.done)s.style.textDecoration='line-through';b.onclick=()=>{t.done=!t.done;save();draw()};d.onclick=()=>{a.splice(i,1);save();draw()};$('items').append(li)})}
+function add(name){if(name.trim()){data.tasks.push({name:name.trim(),done:false});save();draw()}}
+$('task').onsubmit=e=>{e.preventDefault();add($('name').value);$('name').value=''};draw();
+function say(text,me=false){let p=document.createElement('p');p.textContent=text;if(me)p.className='me';$('log').append(p);$('log').scrollTop=$('log').scrollHeight}
+function reset(){dialogHistory=[];$('log').replaceChildren();say('Görevlerini ekle, ardından “Günümü planla” seçeneğini dene. Serbest sohbet için cihazında yapay zekâyı aç.')}
+reset();$('clear').onclick=reset;
+$('brief').onclick=()=>{let a=data.tasks.filter(t=>!t.done);say(a.length?'Sırayla 25 dakikalık odak süreleri ayır. Her turdan sonra 5 dakika ara ver.\n'+a.map((t,i)=>(i+1)+'. '+t.name).join('\n'):'Bekleyen görevin yok. Yeni bir görev ekleyebilirsin.')};
+async function init(){if(model)return model;if(loading)return loading;
+$('start').disabled=true;$('state').textContent='Model hazırlanıyor…';
+loading=(async()=>{try{const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2/dist/transformers.min.js');env.allowLocalModels=false;env.backends.onnx.wasm.numThreads=1;
+model=await pipeline('text-generation','onnx-community/Qwen2.5-0.5B-Instruct',{device:'wasm',dtype:'q4',progress_callback:p=>{if(p.status==='progress')$('state').textContent=p.file+' indiriliyor • %'+Math.round(p.progress)}});
+$('state').textContent='Qwen 0.5B hazır • Bu cihazda çalışıyor';$('start').hidden=true;return model}catch(e){$('state').textContent='Model açılamadı. İnterneti ve cihaz belleğini kontrol edip tekrar dene.';$('start').disabled=false;loading=null;return null}})();return loading}
+$('start').onclick=init;
+async function send(){let q=$('q').value.trim();if(!q||$('send').disabled)return;
+let m=q.match(/^görev ekle:\s*(.+)/i);if(m){add(m[1]);say('Görev eklendi.');$('q').value='';return}
+if(!model&&!loading&&!confirm('İlk kullanımda birkaç yüz MB model indirilecek. Devam edilsin mi?'))return;
+$('send').disabled=$('clear').disabled=true;$('send').textContent='Hazırlanıyor…';
+try{let ai=await init();if(!ai)return;say(q,true);if($('q').value.trim()===q)$('q').value='';
+let prompt={role:'user',content:q};let result=await ai([{role:'system',content:'Türkçe, kısa ve anlaşılır cevap ver.'},...dialogHistory,prompt],{max_new_tokens:192,do_sample:false});
+let answer=result[0].generated_text.at(-1).content;say(answer);dialogHistory=[...dialogHistory,prompt,{role:'assistant',content:answer}].slice(-4)}catch{say('Yanıt oluşturulamadı. Daha kısa bir mesajla tekrar dene.');if(!$('q').value)$('q').value=q}finally{$('send').disabled=$('clear').disabled=false;$('send').textContent='Gönder'}}
+$('send').onclick=send;$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}};
+
+
+function overview(){
+ const todo=data.tasks.filter(t=>!t.done),n=data.tasks.length;
+ $('progress').textContent=todo.length?todo.length+' görev kaldı':n?'Hepsi tamamlandı':'Yeni bir başlangıç';
+ $('meter').max=n||1;$('meter').value=n-todo.length;
+ $('next').textContent=n?(n-todo.length)+' / '+n+' tamamlandı':'İlk görevini ekleyerek başla.';
+ $('pending').replaceChildren();$('plan').disabled=!todo.length;
+ if(!todo.length)$('pending').textContent='Bekleyen iş yok.';
+ for(const t of todo.slice(0,4)){let li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('span');s.textContent=t.name;b.textContent='○';b.setAttribute('aria-label',t.name+' tamamla');b.onclick=()=>{t.done=true;save();draw()};li.append(b,s);$('pending').append(li)}
+}
+const pages=['home','chat','tasks','memo'],labels=['Bugün','Asistan','Görevler','Notlar'],icons=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M3 4H21V17H9L3 21Z M8 9H16 M8 13H13','M4 6L6 8L10 4M13 7H21M4 16L6 18L10 14M13 17H21','M5 3H19V16L14 21H5ZM14 21V16H19M9 8H15M9 12H14'];
+const nav=document.querySelector('nav');
+function show(id){pages.forEach((p,i)=>{$(p).hidden=p!==id;nav.children[i].setAttribute('aria-current',String(id===p))});document.querySelector('h1').hidden=$('day').hidden=id!=='home';window.scrollTo(0,0)}
+pages.forEach((id,i)=>{let b=document.createElement('button');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[i]+'"/></svg>'+labels[i];b.onclick=()=>show(id);nav.append(b)});
+$('quick').onclick=()=>{show('tasks');$('name').focus()};$('plan').onclick=()=>{show('chat');$('brief').click()};show('home');
+
+let installPrompt;
+const installed=()=>{$('installBox').hidden=true};
+if(matchMedia('(display-mode: standalone)').matches)installed();
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});
+$('install').onclick=async()=>{if(!installPrompt)return;await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').hidden=true};
+window.addEventListener('appinstalled',installed);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offline').textContent='Görevler, plan ve notlar çevrimdışı hazır.'}).catch(()=>{$('offline').textContent='Çevrimdışı kurulum tamamlanamadı.'});
+</script></html>

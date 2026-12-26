@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "Pusula Arkadaş",
+  "short_name": "Pusula Arkadaş",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "tr",
+  "background_color": "#f4f5ef",
+  "theme_color": "#413782",
+  "icons": [
+    {
+      "src": "192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
